@@ -1,0 +1,18 @@
+name: Build EXE
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - run: |
+          New-Item -ItemType Directory -Force -Path dist
+          Copy-Item target\release\discord-presence.exe dist\
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BiHess-EXE
+          path: dist
